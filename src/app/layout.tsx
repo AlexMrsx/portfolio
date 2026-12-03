@@ -69,7 +69,7 @@ export default function RootLayout({
   return (
       <html
           lang="fr"
-          className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth `}
+          className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
       >
       <head>
           <meta name="google-site-verification" content="gsp-lHLpaW_jTcCECtPyMGqbeY3_lQoALWaxotmmqtg" />

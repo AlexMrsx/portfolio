@@ -69,9 +69,9 @@ export function SkillsSection(){
     return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
         <div className="flex flex-col gap-3 text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-teal-300/80">Stack</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-teal-300">Stack</p>
             <h2 className="text-4xl font-semibold sm:text-5xl">Compétences</h2>
-            <p className="text-sm text-white/65 sm:text-base">
+            <p className="text-sm text-white/85 sm:text-base">
                 Outils et technologies que j&apos;utilise au quotidien.
             </p>
             <div className="mx-auto mt-2 flex max-w-full flex-wrap justify-center gap-2">

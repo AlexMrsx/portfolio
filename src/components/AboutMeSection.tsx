@@ -47,7 +47,7 @@ export function AboutMeSection() {
     return (
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-10 lg:flex-row lg:gap-14">
             <div className="flex w-full flex-col gap-4 text-left lg:w-1/2">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-teal-300/80">À propos</p>
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-teal-300">À propos</p>
                 <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Qui je suis</h2>
 
                 {isMobile ? (
@@ -82,19 +82,19 @@ export function AboutMeSection() {
                     </>
                 )}
 
-                <p className="text-base leading-relaxed text-white/75 sm:text-lg">
+                <p className="text-base leading-relaxed text-white/90 sm:text-lg">
                     Étudiant en informatique, je me forme au développement fullstack.
                     J&apos;aime construire des applications web utiles et bien conçues —
                     et surtout comprendre comment elles fonctionnent en profondeur.
                 </p>
-                <p className="text-base leading-relaxed text-white/75 sm:text-lg">
+                <p className="text-base leading-relaxed text-white/90 sm:text-lg">
                     J&apos;ai mené plusieurs projets et un stage avec Java, React, Next.js et PostgreSQL.
                     Je vise un code propre, une amélioration continue, et des réalisations dont je suis fier.
                 </p>
             </div>
 
             <div className="relative flex w-full items-center justify-center lg:w-1/2">
-                <div className="relative h-56 w-56 overflow-hidden rounded-full border-2 border-teal-300/30 sm:h-72 sm:w-72 lg:h-80 lg:w-80">
+                <div className="relative h-56 w-56 overflow-hidden rounded-full border-2 border-teal-300/60 sm:h-72 sm:w-72 lg:h-80 lg:w-80">
                     <Image
                         src="/profil.png"
                         alt="Portrait d'Alex Marescaux"
@@ -114,7 +114,7 @@ type AdjectiveBadgeProps = {
 
 function AdjectiveBadge({ title, icon: Icon }: AdjectiveBadgeProps) {
     return (
-        <span className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm text-white shadow-sm">
+        <span className="flex items-center gap-2 rounded-full border border-teal-300/40 bg-teal-400/15 px-3 py-1 text-sm text-white shadow-sm">
             <Icon className="h-4 w-4 text-teal-300" />
             {title}
         </span>
@@ -123,8 +123,8 @@ function AdjectiveBadge({ title, icon: Icon }: AdjectiveBadgeProps) {
 
 function ItemsBadge({ title, icon: Icon }: AdjectiveBadgeProps) {
     return (
-        <span className="flex items-center gap-2 rounded-full border border-white/15 bg-[#152331] px-3 py-1 text-sm text-white/90 shadow-sm">
-            <Icon className="h-4 w-4 text-teal-300/80" />
+        <span className="flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-sm text-white shadow-sm">
+            <Icon className="h-4 w-4 text-teal-300" />
             {title}
         </span>
     )

@@ -7,7 +7,7 @@ import {BackgroundRippleEffect} from "@/components/ui/background-ripple-effect";
 
 function BadgeHero(props: { children: ReactNode }) {
     return (
-        <span className="flex flex-row items-center gap-2 rounded-full border border-teal-300/40 bg-white/10 px-4 py-1.5 text-sm font-light text-white backdrop-blur-sm sm:text-base">
+        <span className="flex flex-row items-center gap-2 rounded-full border border-teal-300/70 bg-teal-400/15 px-4 py-1.5 text-sm font-light text-white backdrop-blur-sm sm:text-base">
             {props.children}
         </span>
     )
@@ -18,7 +18,7 @@ export function HeroSection() {
         <div className="mx-auto flex min-h-[85vh] w-full max-w-5xl flex-col items-center justify-center px-4 pt-16 text-center">
 
             <div className="flex w-full flex-col items-center gap-5 leading-none">
-                <p className="font-mono text-xs uppercase tracking-[0.25em] text-teal-300/80">
+                <p className="font-mono text-xs uppercase tracking-[0.25em] text-teal-300">
                     Portfolio · Développeur fullstack
                 </p>
 
@@ -30,7 +30,7 @@ export function HeroSection() {
                     />
                 </div>
 
-                <p className="max-w-xl text-base font-light leading-relaxed text-white/70 sm:text-lg">
+                <p className="max-w-xl text-base font-light leading-relaxed text-white/90 sm:text-lg">
                     Étudiant en BUT Informatique, je conçois des applications web utiles,
                     propres et maintenables — du front au back.
                 </p>
@@ -49,7 +49,7 @@ export function HeroSection() {
                     </a>
                     <a
                         href="#footer"
-                        className="rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/10"
+                        className="rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/15"
                     >
                         Me contacter
                     </a>
