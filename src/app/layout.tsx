@@ -4,8 +4,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import {Navbar} from "@/components/Navbar";
 import { Toaster } from "@/components/ui/sonner"
-import {useIsMobile} from "@/components/hook/useIsMobile";
-import {FlickeringGrid} from "@/components/ui/flickering-grid";
 import {Analytics} from "@vercel/analytics/react";
 
 const geistSans = Geist({
@@ -23,7 +21,7 @@ const geistMono = Geist_Mono({
 export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
-    themeColor: "#0f172a", // ta couleur de fond
+    themeColor: "#0a1219",
 };
 
 export const metadata: Metadata = {
@@ -70,7 +68,7 @@ export default function RootLayout({
 
   return (
       <html
-          lang="en"
+          lang="fr"
           className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth `}
       >
       <head>

@@ -1,48 +1,37 @@
 'use client'
 
 import Link from "next/link";
-import { toast } from "sonner"
 import {Briefcase, Folder, Hammer} from "lucide-react";
-import {ShimmerButton} from "@/components/ui/shimmer-button";
-import {Button} from "@/components/ui/button";
-
 
 export function Navbar() {
-
     const navItems = [
-        { label: "Skills", icon: <Hammer />, href: "#skills" },
-        { label: "Projects", icon: <Folder /> , href: "#projects" },
-        { label: "Career", icon: <Briefcase /> , href: "#career" },
+        { label: "Compétences", icon: <Hammer className="h-4 w-4" />, href: "#skills" },
+        { label: "Projets", icon: <Folder className="h-4 w-4" />, href: "#projects" },
+        { label: "Parcours", icon: <Briefcase className="h-4 w-4" />, href: "#career" },
     ];
+
     return (
-        <nav className="flex fixed top-0 left-0 right-0 z-50 items-center text-2xl h-20 w-full font-extralight px-6 py-1  text-white ">
+        <nav className="fixed top-0 left-0 right-0 z-50 flex h-16 w-full items-center px-4 text-white sm:px-6">
+            <Link href="#hero" className="font-semibold text-2xl tracking-tight transition-transform hover:scale-105">
+                <span className="bg-gradient-to-r from-teal-300 to-teal-400 bg-clip-text text-transparent">A</span>M.
+            </Link>
 
-            <div>
-                <p className="hover:scale-110 text-white duration-200 font-semibold text-4xl  transition-transform"><span className="bg-gradient-to-r from-green-300 to-green-400 bg-clip-text text-transparent">A</span>M.</p>
+            <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 md:flex">
+                {navItems.map((item) => (
+                    <NavButton key={item.label} href={item.href}>
+                        {item.icon}
+                        {item.label}
+                    </NavButton>
+                ))}
             </div>
-
-            {/*<div className="absolute left-1/2 -translate-x-1/2 flex flex-row gap-5">*/}
-            {/*    {navItems.map((item) => (*/}
-            {/*        <NavButton key={item.label} href={item.href}>*/}
-            {/*            {item.icon}*/}
-            {/*            {item.label}*/}
-            {/*        </NavButton>*/}
-            {/*    ))}*/}
-            {/*</div>*/}
 
             <div className="ml-auto">
-                <Link  href="https://www.visualexdev.fr">
-
-                <button
-                    // onClick={()=>toast.warning("I'm creating the website, please wait...", {position: "top-center"})}
-                    className="px-3 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 hover:text-green-400 hover:bg-green-400/20 duration-300 transition-all"
-                >
-
-My Company                </button>
+                <Link href="https://www.visualexdev.fr">
+                    <button className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm backdrop-blur-sm transition-all duration-300 hover:border-teal-300/50 hover:bg-teal-400/15 hover:text-teal-300">
+                        Mon entreprise
+                    </button>
                 </Link>
-
             </div>
-
         </nav>
     )
 }
@@ -51,7 +40,7 @@ function NavButton({ children, href }: { children: React.ReactNode, href: string
     return (
         <Link
             href={href}
-            className="text-white flex items-center gap-2 cursor-pointer bg-transparent border-b border-transparent hover:border-white duration-300 transition-all"
+            className="flex items-center gap-2 border-b border-transparent text-sm text-white/80 transition-all duration-300 hover:border-teal-300 hover:text-white"
         >
             {children}
         </Link>

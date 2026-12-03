@@ -1,54 +1,40 @@
 import { Mail, Phone } from "lucide-react";
-import Image from "next/image";
-import * as React from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { SiShadcnui, SiTailwindcss } from "react-icons/si";
-import { CgMenuMotion } from "react-icons/cg";
-import { RiNextjsFill } from "react-icons/ri";
 
 export function FooterSection() {
     return (
-        <div className="flex flex-col items-center justify-center w-full max-w-full gap-8  sm:mb-0 ">
-
-            <div className="relative z-0 border-4 border-white mt-10 w-48 h-48 sm:w-96 sm:h-96 md:w-[400px] md:h-[400px] rounded-full overflow-hidden shrink-0">
-                <Image
-                    src="/profil.png"
-                    alt="profil"
-                    fill
-                    className="object-cover object-center"
-                    priority
-                />
-            </div>
-
-            <div className="text-center space-y-4 w-full max-w-2xl">
-                <h2 className="text-4xl sm:text-7xl md:text-8xl font-semibold bg-green-300 bg-clip-text text-transparent break-words">
-                    Ready to collaborate?
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-8">
+            <div className="w-full max-w-2xl space-y-3 text-center">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-teal-300/80">Contact</p>
+                <h2 className="bg-gradient-to-r from-teal-300 to-emerald-300 bg-clip-text text-4xl font-semibold text-transparent sm:text-5xl">
+                    On collabore ?
                 </h2>
-                <p className="text-white/80 mx-auto text-base sm:text-2xl">
-                    I am always open to new opportunities and interesting collaborations. Do not hesitate to contact me to discuss your projects!
+                <p className="mx-auto text-base text-white/70 sm:text-lg">
+                    Ouvert aux opportunités et aux projets intéressants.
+                    N&apos;hésitez pas à me écrire pour en discuter.
                 </p>
                 <a
                     href="/cvnew.pdf"
-                    download='cv-alex-marescaux'
-                    className="inline-block w-full sm:w-auto px-6 py-3 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-all text-center font-medium mt-2"
+                    download="cv-alex-marescaux"
+                    className="mt-2 inline-block rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-white/15"
                 >
-                    Download my resume
+                    Télécharger mon CV
                 </a>
             </div>
 
-            <div className="flex flex-col items-center gap-6 w-full">
-                <div className="sm:flex sm:w-3/4 grid grid-cols-4 justify-center gap-3 sm:gap-4 w-full">
+            <div className="flex w-full flex-col items-center gap-5">
+                <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
                     <ContactButton
                         icon={Mail}
                         label="Email"
                         href="mailto:alex.marescaux62@gmail.com"
-                        color="hover:text-green-400 hover:border-green-400"
+                        color="hover:text-teal-300 hover:border-teal-300"
                     />
                     <ContactButton
                         icon={FaGithub}
                         label="GitHub"
                         href="https://github.com/AlexMrsx"
-                        color="hover:text-gray-300 hover:border-gray-300"
+                        color="hover:text-gray-200 hover:border-gray-300"
                     />
                     <ContactButton
                         icon={FaLinkedin}
@@ -58,15 +44,15 @@ export function FooterSection() {
                     />
                     <ContactButton
                         icon={Phone}
-                        label="Phone"
+                        label="Téléphone"
                         href="tel:+33681519928"
-                        color="hover:text-green-300 hover:border-green-300"
+                        color="hover:text-teal-200 hover:border-teal-200"
                     />
                 </div>
 
-                <div className="text-center text-white/60 text-base sm:text-lg">
-                    <p>© 2026 Alex Marescaux - Portfolio</p>
-                </div>
+                <p className="text-center text-sm text-white/45">
+                    © 2026 Alex Marescaux — Portfolio
+                </p>
             </div>
         </div>
     );
@@ -83,10 +69,10 @@ function ContactButton({ icon: Icon, label, href, color }: {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex justify-center items-center mx-auto w-full gap-2 px-4 py-2 sm:px-6 sm:py-3 rounded-full border-2 border-white/20 bg-white/5 backdrop-blur-sm text-white transition-all duration-300 hover:bg-white/10 hover:scale-105 ${color}`}
+            className={`flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/10 ${color}`}
         >
-            <Icon className="w-3 h-3 shrink-0" />
-            <span className="font-medium  text-xs  sm:text-base">{label}</span>
+            <Icon className="h-4 w-4 shrink-0" />
+            <span className="text-sm font-medium">{label}</span>
         </a>
     );
 }

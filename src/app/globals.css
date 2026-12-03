@@ -11,7 +11,10 @@
   --font-serif: "Playfair Display", serif;
   --font-mono: "JetBrains Mono", monospace;
   --text: #ffffff;
-  --greenMe: #6049ea;
+  --color-accent-mint: #5eead4;
+  --color-surface: #101c28;
+  --color-ink: #0a1219;
+  --greenMe: #5eead4;
 }
 
 
@@ -23,19 +26,22 @@
 }
 
 .bgreen {
-  background: linear-gradient(to left, #86efc3, #60dcbb);
+  background: linear-gradient(160deg, #0f1c28 0%, #152331 55%, #0d1a24 100%);
 }
 
 .bdarkblue {
-  background: linear-gradient(to right, #102439, #35638f);
+  background: linear-gradient(to right, #0a1219, #152331);
+}
 
+.section-divider {
+  border-top: 1px solid rgb(255 255 255 / 0.06);
 }
 
 body {
-  background: #152331;
-  background: -webkit-linear-gradient(to right, #000000, #152331);
-  background: linear-gradient(to right, #000000, #152331);
+  background: #0a1219;
+  background: linear-gradient(135deg, #0a1219 0%, #101c28 45%, #152331 100%);
   font-family: var(--font-display);
+  color: #f8fafc;
 }
 @theme inline {
   --font-heading: var(--font-sans);

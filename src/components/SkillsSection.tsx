@@ -5,23 +5,24 @@ import { Button } from "@/components/ui/button"
 import {Code, Database, FrameIcon, GalleryVerticalEnd, Library, Monitor, Play, Wrench} from "lucide-react";
 import Image from "next/image";
 import {useIsMobile} from "@/components/hook/useIsMobile";
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectLabel,
-    SelectTrigger,
-    SelectValue
-} from "@/components/ui/select";
 import {ScrollArea, ScrollBar} from "@/components/ui/scroll-area"
-import {LightRays} from "@/components/ui/light-rays";
 import * as React from "react";
 
 type Skill = {
     name: string,
     image: string,
     Skilltype: string,
+}
+
+const FILTER_LABELS: Record<string, string> = {
+    All: "Tous",
+    language: "Langages",
+    runtime: "Runtime",
+    database: "Bases de données",
+    software: "Logiciels",
+    library: "Librairies",
+    framework: "Frameworks",
+    devOps: "DevOps",
 }
 
 export function SkillsSection(){
@@ -35,96 +36,88 @@ export function SkillsSection(){
     })
 
     const filters = [
-        { label: 'All', icon: <GalleryVerticalEnd /> },
-        { label: 'language', icon: <Code /> },
-        { label: 'runtime', icon: <Play /> },
-        { label: 'database', icon: <Database /> },
-        { label: 'software', icon: <Monitor /> },
-        { label: 'library', icon: <Library /> },
-        { label: 'framework', icon: <FrameIcon /> },
-        { label: 'devOps', icon: <Wrench /> },
-
+        { label: 'All', icon: <GalleryVerticalEnd className="h-4 w-4" /> },
+        { label: 'language', icon: <Code className="h-4 w-4" /> },
+        { label: 'runtime', icon: <Play className="h-4 w-4" /> },
+        { label: 'database', icon: <Database className="h-4 w-4" /> },
+        { label: 'software', icon: <Monitor className="h-4 w-4" /> },
+        { label: 'library', icon: <Library className="h-4 w-4" /> },
+        { label: 'framework', icon: <FrameIcon className="h-4 w-4" /> },
+        { label: 'devOps', icon: <Wrench className="h-4 w-4" /> },
     ]
-
 
     useEffect(() => {
         fetch("/json/skills.json")
             .then(res => res.json())
             .then((data: Skill[]) => setSkillsTab(data))
-
     }, [])
-
 
     function getFilterButton() {
         return filters.map(filter => (
             <Button
                 key={filter.label}
                 variant="skillFilterButton"
-                className={activeFilter === filter.label ? "bg-green-300/20 text-green-200 " : ""}
+                size="sm"
+                className={`text-sm ${activeFilter === filter.label ? "bg-teal-300/20 text-teal-200" : ""}`}
                 onClick={() => setActiveFilter(filter.label)}
             >
-                {filter.icon} {filter.label}
+                {filter.icon} {FILTER_LABELS[filter.label] ?? filter.label}
             </Button>
         ));
     }
 
     return (
-    <div className="flex flex-col h-[85vh] my-20 sm:p-5 sm:max-w-3/4 gap-3 w-full">
-        <LightRays speed={3} count={15} blur={100} length={"20vh"}/>
-
-        <div className="flex flex-col text-center gap-4 mt-6 shrink-0">
-            <h2 className="sm:text-7xl text-5xl font-semibold">My Skills</h2>
-            <p className="text-gray-300">Here is a list of tools that I master as a developer</p>
-            <div className="sm:flex m-auto sm:gap-2 mt-4">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+        <div className="flex flex-col gap-3 text-center">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-teal-300/80">Stack</p>
+            <h2 className="text-4xl font-semibold sm:text-5xl">Compétences</h2>
+            <p className="text-sm text-white/65 sm:text-base">
+                Outils et technologies que j&apos;utilise au quotidien.
+            </p>
+            <div className="mx-auto mt-2 flex max-w-full flex-wrap justify-center gap-2">
                 {!isMobile && getFilterButton()}
+                {isMobile && (
+                    <select
+                        value={activeFilter}
+                        onChange={(e) => setActiveFilter(e.target.value)}
+                        className="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white"
+                        aria-label="Filtrer les compétences"
+                    >
+                        {filters.map((filter) => (
+                            <option key={filter.label} value={filter.label} className="bg-[#152331]">
+                                {FILTER_LABELS[filter.label] ?? filter.label}
+                            </option>
+                        ))}
+                    </select>
+                )}
             </div>
         </div>
 
-        <div className="my-auto w-full max-h-[55vh] flex flex-col justify-center">
-            {isMobile ? (
-                <ScrollArea className="h-[45vh] border-white/40 border-2 rounded-2xl m-3">
-                    <div className="grid grid-cols-2 p-5 gap-3">
-                        {filteredSkills.map((item) => (
-                            <SkillCard key={item.name} skill={item} />
-                        ))}
-                    </div>
-                    <ScrollBar />
-                </ScrollArea>
-            ) : (
-                <div className="w-full flex justify-center items-center my-auto">
-                    <div className="grid grid-cols-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-9 gap-4 w-full justify-center justify-items-center">
-                        {filteredSkills.map((item) => (
-                            <SkillCard key={item.name} skill={item} />
-                        ))}
-                    </div>
+        {isMobile ? (
+            <ScrollArea className="h-[50vh] rounded-2xl border border-white/15 m-0">
+                <div className="grid grid-cols-2 gap-3 p-4">
+                    {filteredSkills.map((item) => (
+                        <SkillCard key={item.name} skill={item} />
+                    ))}
                 </div>
-            )}
-        </div>
+                <ScrollBar />
+            </ScrollArea>
+        ) : (
+            <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8">
+                {filteredSkills.map((item) => (
+                    <SkillCard key={item.name} skill={item} />
+                ))}
+            </div>
+        )}
     </div>
-
-
     )
 }
-
 
 function SkillCard({ skill }: { skill: Skill}){
     return (
-        <div className="h-36 w-full text-center p-5 justify-center flex flex-col items-center gap-3 bg-white/10 text-white rounded-2xl border-2 border-gray-200/20 hover:scale-102 transition duration-200 hover:border-gray-200 hover:bg-white/20">
-            <Image width={50} height={50} src={skill.image} alt={`Image of ${skill.name}`} className="object-contain" />
-            <span className="text-sm font-medium line-clamp-2">{skill.name}</span>
+        <div className="flex h-28 w-full flex-col items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-center text-white transition duration-200 hover:border-teal-300/40 hover:bg-white/10">
+            <Image width={36} height={36} src={skill.image} alt={`Logo ${skill.name}`} className="object-contain" />
+            <span className="line-clamp-2 text-xs font-medium">{skill.name}</span>
         </div>
-    )
-}
-
-type SkillButtonFilterProps = {
-    isSelected: boolean
-    children: React.ReactNode
-}
-
-function SkillButtonFilter({ isSelected, children }: SkillButtonFilterProps) {
-    return (
-        <Button variant="skillFilterButton">
-            {children}
-        </Button>
     )
 }
