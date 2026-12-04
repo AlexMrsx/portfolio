@@ -3,6 +3,31 @@ import {SkillType} from "@/type/SkillType";
 
 export const skillsData : Skill[] = [
     {
+        name: "Express",
+        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+        type: SkillType.Framework
+    },
+    {
+        name: "Spring",
+        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg",
+        type: SkillType.Framework
+    },
+    {
+        name: "Bash",
+        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg",
+        type: SkillType.language
+    },
+    {
+      name: "Kotlin",
+      image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg",
+      type: SkillType.language
+    },
+    {
+        name: "Mongo",
+        image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
+        type: SkillType.database
+    },
+    {
         name: "React",
         image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
         type: SkillType.Library

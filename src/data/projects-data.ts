@@ -2,10 +2,22 @@ import {Project} from "@/type/Project";
 
 export const projectsData: Project[] = [
     {
+        title: "Site vitrine developpeur",
+        description: "Site vitrine de mon entreprise  ",
+        long: "Ayant aussi acquis le status de micro entrepeneur en février 2025 dans le cadre de mon activité de graphisme. J'ai élargis mon domaine en y ajoutant la création de site internet. J'ai donc décider de créer ma facade afin de me rendre visible et me montrer mes compétences",
+        tags: ["Nextjs", "Typescript","Tailwind", "OVH"],
+        github: "https://github.com/AlexMrsx/landing-visualex-dev",
+        lien: "https://www.visualexdev.fr",
+        image: "/site-visualex.png",
+        type: "Projet perso",
+        equipe: "Seul",
+        softskill: "Autonomie, sens de la communication visuelle, prise de décision design, capacité à se remettre en question.",
+    },
+    {
         title: "Ce Portfolio",
         description: "Mon site personnel qui me sert de CV et Portfolio numérique",
         long: "Projet personnel réalisé seul, servant à la fois de CV numérique et de vitrine de mes réalisations. L'objectif était de concevoir un site propre, sobre et maintenable, sans framework, en HTML/CSS/JavaScript vanilla avec des données chargées depuis un fichier JSON. J'ai géré l'intégralité du projet : design, intégration, logique de filtrage des projets et déploiement. Ce projet évolue régulièrement au fil de ma formation et reflète ma progression technique. Il me sert également de terrain d'expérimentation pour tester de nouvelles approches avant de les appliquer sur des projets plus complexes.",
-        tags: ["Nextjs", "Typescript", "Json"],
+        tags: ["Nextjs", "Typescript", "Json", "Tailwind"],
         github: "https://github.com/AlexMrsx/siteweb",
         image: "/portfolio.png",
         type: "Projet perso",

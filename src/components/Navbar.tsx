@@ -26,11 +26,11 @@ export function Navbar() {
             </div>
 
             <div className="ml-auto">
-                <Link href="https://www.visualexdev.fr">
+                <a target="_blank" href="https://www.visualexdev.fr">
                     <button className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm backdrop-blur-sm transition-all duration-300 hover:border-teal-300/50 hover:bg-teal-400/15 hover:text-teal-300">
                         Mon entreprise
                     </button>
-                </Link>
+                </a>
             </div>
         </nav>
     )
