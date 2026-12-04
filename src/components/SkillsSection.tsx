@@ -1,56 +1,48 @@
 'use client'
 
-import {useEffect, useState} from "react";
-import { Button } from "@/components/ui/button"
+import {useState} from "react";
+import {Button} from "@/components/ui/button"
 import {Code, Database, FrameIcon, GalleryVerticalEnd, Library, Monitor, Play, Wrench} from "lucide-react";
 import Image from "next/image";
 import {useIsMobile} from "@/components/hook/useIsMobile";
 import {ScrollArea, ScrollBar} from "@/components/ui/scroll-area"
-import * as React from "react";
+import {Skill} from "@/type/Skill";
+import {SkillType} from "@/type/SkillType";
+import {skillsData} from "@/data/skills-data";
 
-type Skill = {
-    name: string,
-    image: string,
-    Skilltype: string,
-}
 
 const FILTER_LABELS: Record<string, string> = {
     All: "Tous",
-    language: "Langages",
-    runtime: "Runtime",
-    database: "Bases de données",
-    software: "Logiciels",
-    library: "Librairies",
-    framework: "Frameworks",
-    devOps: "DevOps",
+    [SkillType.language]: "Langages",
+    [SkillType.RunTime]: "Runtime",
+    [SkillType.database]: "Bases de données",
+    [SkillType.software]: "Logiciels",
+    [SkillType.Library]: "Librairies",
+    [SkillType.Framework]: "Frameworks",
+    [SkillType.devOps]: "DevOps",
 }
 
 export function SkillsSection(){
     const isMobile = useIsMobile()
-    const [skillsTAB, setSkillsTab] = useState<Skill[]>([])
-    const[activeFilter, setActiveFilter] = useState<string>("All")
+    const [activeFilter, setActiveFilter] = useState<SkillType | "All">("All")
 
-    const filteredSkills = skillsTAB.filter(skill=>{
+    const filteredSkills = skillsData.filter(skill=>{
         if(activeFilter === "All")return true
-        return skill.Skilltype === activeFilter
+        return skill.type === activeFilter
     })
 
     const filters = [
         { label: 'All', icon: <GalleryVerticalEnd className="h-4 w-4" /> },
-        { label: 'language', icon: <Code className="h-4 w-4" /> },
-        { label: 'runtime', icon: <Play className="h-4 w-4" /> },
-        { label: 'database', icon: <Database className="h-4 w-4" /> },
-        { label: 'software', icon: <Monitor className="h-4 w-4" /> },
-        { label: 'library', icon: <Library className="h-4 w-4" /> },
-        { label: 'framework', icon: <FrameIcon className="h-4 w-4" /> },
-        { label: 'devOps', icon: <Wrench className="h-4 w-4" /> },
-    ]
+        { label: SkillType.language, icon: <Code className="h-4 w-4" /> },
+        { label: SkillType.RunTime, icon: <Play className="h-4 w-4" /> },
+        { label: SkillType.database, icon: <Database className="h-4 w-4" /> },
+        { label: SkillType.software, icon: <Monitor className="h-4 w-4" /> },
+        { label: SkillType.Library, icon: <Library className="h-4 w-4" /> },
+        { label: SkillType.Framework, icon: <FrameIcon className="h-4 w-4" /> },
+        { label: SkillType.devOps, icon: <Wrench className="h-4 w-4" /> },
+    ] as const
 
-    useEffect(() => {
-        fetch("/json/skills.json")
-            .then(res => res.json())
-            .then((data: Skill[]) => setSkillsTab(data))
-    }, [])
+
 
     function getFilterButton() {
         return filters.map(filter => (
@@ -79,7 +71,7 @@ export function SkillsSection(){
                 {isMobile && (
                     <select
                         value={activeFilter}
-                        onChange={(e) => setActiveFilter(e.target.value)}
+                        onChange={(e) => setActiveFilter(e.target.value as SkillType | "All")}
                         className="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white"
                         aria-label="Filtrer les compétences"
                     >
