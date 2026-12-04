@@ -1,42 +1,24 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Code, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import {Project, ProjectType} from "@/type/Project";
+import {projectsData} from "@/data/projects-data";
 
-type Project = {
-    title: string;
-    description: string;
-    long: string;
-    tags: string[];
-    github: string;
-    image: string;
-    type: string;
-    equipe: string;
-    softskill: string;
-};
-
-const TYPE_FILTERS = ["Tous", "Projet perso", "SAE", "TP"] as const;
+const TYPE_FILTERS: readonly ("Tous" | ProjectType)[] = ["Tous", "Projet perso", "SAE", "TP"];
 
 export function ProjectsSection() {
-    const [projects, setProjects] = useState<Project[]>([]);
     const [activeSearch, setActiveSearch] = useState("");
     const [activeType, setActiveType] = useState<(typeof TYPE_FILTERS)[number]>("Tous");
-
-    useEffect(() => {
-        fetch("/json/projects.json")
-            .then((res) => res.json())
-            .then((data: Project[]) => setProjects(data))
-            .catch((err) => console.log(err));
-    }, []);
 
     const filteredProjects = useMemo(() => {
         const query = activeSearch.trim().toLowerCase();
 
-        return projects.filter((project) => {
+        return projectsData.filter((project) => {
             const matchesType = activeType === "Tous" || project.type === activeType;
             if (!matchesType) return false;
             if (!query) return true;
@@ -47,7 +29,7 @@ export function ProjectsSection() {
                 project.tags.some((tag) => tag.toLowerCase().includes(query))
             );
         });
-    }, [activeSearch, activeType, projects]);
+    }, [activeSearch, activeType]);
 
     return (
         <section className="w-full max-w-6xl font-sans">
@@ -190,7 +172,7 @@ function ProjectRow({ project, isLast }: { project: Project; isLast: boolean }) 
 
 function ProjectDialogContent({ project }: { project: Project }) {
     return (
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border border-white/10 bg-gradient-to-br from-[#0a1219] via-[#10202d] to-[#152b38] text-white sm:max-w-2xl">
+        <DialogContent className="max-h-[90vh]  overflow-y-auto rounded-2xl border border-white/10 bg-gradient-to-br from-[#0a1219] via-[#10202d] to-[#152b38] text-white sm:max-w-2xl">
             <DialogHeader className="space-y-3">
                 <DialogTitle className="text-2xl font-bold text-white">{project.title}</DialogTitle>
                 <DialogDescription className="flex flex-col gap-1 text-left text-sm text-slate-300">
@@ -242,7 +224,7 @@ function ProjectDialogContent({ project }: { project: Project }) {
                     </div>
                 </div>
 
-                <div className="pt-1">
+                <div className="pt-1 flex gap-2">
                     <a
                         href={project.github}
                         target="_blank"
@@ -250,8 +232,21 @@ function ProjectDialogContent({ project }: { project: Project }) {
                         className="inline-flex items-center gap-2 rounded-lg border border-teal-300/40 bg-teal-300/15 px-4 py-2 text-sm font-medium text-teal-100 transition hover:bg-teal-300/25"
                     >
                         <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                        Voir le projet
+                        Voir le github
                     </a>
+                    {project.lien &&
+                        (
+                            <a
+                                href={project.lien}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-lg border border-teal-300/40 bg-teal-300/15 px-4 py-2 text-sm font-medium text-teal-100 transition hover:bg-teal-300/25"
+                            >
+                                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                                Voir le site
+                            </a>
+                        )}
+
                 </div>
             </div>
 
